@@ -5,10 +5,12 @@ public class Merge: MonoBehaviour
 {
     [SerializeField] private Map map;
     [SerializeField] private Spawner spawner;
+
+    private Point _touchPoint;
     
-    private Vector3 _pointOffset;
     private FieldData _touchField;
     private FieldData _releaseField;
+    private Vector3 _pointOffset;
 
     private void Update()
     {
@@ -18,6 +20,11 @@ public class Merge: MonoBehaviour
             if (_touchField.value > 0)
             {
                 _pointOffset = Input.mousePosition - _touchField.content.transform.position;
+                
+                _touchField.content.TryGetComponent(out Point point);
+                _touchPoint = point;
+                
+                _touchPoint?.ChangeScale(true);
             }
         }
 
@@ -30,6 +37,9 @@ public class Merge: MonoBehaviour
 
             if (Input.GetMouseButtonUp(0))
             {
+                _touchPoint?.ChangeScale(false);
+                _touchPoint = null;
+                
                 _releaseField = GetTouchData();
                 TryMerge();
             }

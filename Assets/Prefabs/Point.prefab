@@ -224,3 +224,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pointText: {fileID: 5516256189359495414}
+  choseSize: 1.4
+  transitionTime: 0.2
