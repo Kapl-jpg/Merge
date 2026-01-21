@@ -6,15 +6,27 @@ public class Map: MonoBehaviour
 {
     [SerializeField] private List<Image> fields;
     
-    private Dictionary<Image, int> _fieldValue;
+    private Dictionary<Image, FieldData> _fieldValue;
+    
+    public Dictionary<Image, FieldData> fieldValue => _fieldValue;
 
     private void Start()
     {
-        _fieldValue = new Dictionary<Image, int>();
+        _fieldValue = new Dictionary<Image, FieldData>();
         
         foreach (var field in fields)
         {
-            _fieldValue[field] = 0;
+            var data = new FieldData
+            {
+                value = 0
+            };
+            
+            _fieldValue[field] = data;
         }
+    }
+
+    public void SetFieldValue(Image image, FieldData data)
+    {
+        _fieldValue[image] = data;
     }
 }
